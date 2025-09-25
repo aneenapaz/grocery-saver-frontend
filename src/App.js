@@ -1,25 +1,19 @@
-import logo from './logo.svg';
+import React from 'react';
+import LandingPage from './pages/LandingPage';
+import HomePage from './pages/HomePage'; // This will be used later
 import './App.css';
 
-function App() {
+const App = () => {
+  // TODO: Update this to check for user authentication state from your friend's login/signup
+  // When authentication is implemented, you will conditionally render `HomePage`
+  // when a user is logged in. For now, this is hardcoded to false.
+  const userIsAuthenticated = false; 
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      {userIsAuthenticated ? <HomePage /> : <LandingPage />}
     </div>
   );
-}
+};
 
 export default App;
